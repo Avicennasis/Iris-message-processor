@@ -1,7 +1,7 @@
 // Package logger provides Logger which the rest of the project
 // should be using for all logging purposes.  This logger essentially
 // embed zap's SugaredLogger for structured logging (use methods that
-// ends in `w', e.g. Infow, Debugw). For documentation refer to
+// end in `w', e.g. Infow, Debugw). For documentation refer to
 // https://pkg.go.dev/go.uber.org/zap?tab=doc#SugaredLogger.  User
 // should set up log rotation when initializing this logger.
 //
