@@ -42,7 +42,7 @@ func (a *AggregationManager) RegisterMetrics(reg gometrics.Registry) {
 	reg.Register("aggregationManager.internal.plans_under_aggregation_total", gaugeAggregatedPlansTotal)
 }
 
-// NewAggregationManager create new AggregationManager
+// NewAggregationManager creates a new AggregationManager
 func NewAggregationManager(irisClient *IrisClient, config *Config, logger *Logger, quit chan int, wg *sync.WaitGroup, metricsRegistry *gometrics.Registry) *AggregationManager {
 
 	aggregationManager := AggregationManager{
@@ -127,7 +127,7 @@ func (a *AggregationManager) resetAggregation() {
 			}
 		} else {
 			if planAgg.incidentCount > 0 {
-				// if the collectionwindow has elapsed without triggering aggregation reset it and the count
+				// if the collection window has elapsed without triggering aggregation reset it and the count
 				if time.Since(planAgg.collectionTime) > planAgg.collectionWindow {
 					planAgg.incidentCount = 0
 					a.planAggregationMap[planAgg.planName] = planAgg
@@ -139,7 +139,7 @@ func (a *AggregationManager) resetAggregation() {
 	gaugeAggregatedPlansTotal.Update(aggregatedPlansTotal)
 }
 
-// check if the aggregations settings have changed for each plan and update them if necessary
+// check if the aggregation settings have changed for each plan and update them if necessary
 func (a *AggregationManager) updateSettings(aggSettingResp []PlanAggregationResp) {
 	a.aggregationMutex.Lock()
 	defer a.aggregationMutex.Unlock()

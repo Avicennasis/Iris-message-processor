@@ -34,6 +34,6 @@ func (c *MetricsCollector) CollectRuntimeMemStats() {
 
 // Emit collected metrics
 func (c *MetricsCollector) EmitMetrics() {
-	c.logger.Infof("Dummy emitt metrics...")
+	c.logger.Infof("Dummy emit metrics...")
 
 }

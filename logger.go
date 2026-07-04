@@ -3,7 +3,7 @@
 // embed zap's SugaredLogger for structured logging (use methods that
 // ends in `w', e.g. Infow, Debugw). For documentation refer to
 // https://pkg.go.dev/go.uber.org/zap?tab=doc#SugaredLogger.  User
-// should setup log rotation when initializing this logger.
+// should set up log rotation when initializing this logger.
 //
 // Uses zap and lumberjack.
 package main
@@ -21,7 +21,7 @@ import (
 const (
 	defaultLogMaxBackups = 15   // daily log files older than this will be automatically deleted
 	defaultLogCompress   = true // compress log files
-	defaultLogLocal      = true // should log file *name* timestamps be server time? If false, will default to URC
+	defaultLogLocal      = true // should log file *name* timestamps be server time? If false, will default to UTC
 	defaultLogTSFormat   = "2006-01-02 15:04:05"
 )
 
@@ -104,7 +104,7 @@ func NewLogger(name string, logPath string, debug bool) *Logger {
 	}
 }
 
-// NewChild creates a child logger that refer to the same logger as
+// NewChild creates a child logger that refers to the same logger as
 // the parent. Also extend its name and add additional fields.
 func (l *Logger) NewChild(name string, fields ...interface{}) *Logger {
 	return &Logger{
@@ -126,7 +126,7 @@ func (l *Logger) AddContexts(fields ...interface{}) *Logger {
 	}
 }
 
-// Clone creates an independent logger that get initialized with the
+// Clone creates an independent logger that gets initialized with the
 // same logging level as the source logger.
 func (l *Logger) Clone(name string, fields ...interface{}) *Logger {
 	lvl := zap.NewAtomicLevelAt(l.zapAtomicLevel.Level())

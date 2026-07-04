@@ -33,7 +33,7 @@ type AuthChecker struct {
 	readyStatus bool
 }
 
-// AuthHeader compute hmac authorization header and hmac hash
+// AuthHeader computes the HMAC authorization header and hmac hash
 func AuthHeader(method, path string, body []byte, application string, key []byte) (string, string, error) {
 	payload := strconv.AppendInt(make([]byte, 0), time.Now().UTC().Unix()/30, 10)
 	payload = append(payload, ' ')
@@ -62,7 +62,7 @@ func (a *AuthChecker) CheckStatus() bool {
 	return a.readyStatus
 }
 
-// CheckAuth evaluates a requests Authorization header
+// CheckAuth evaluates a request's Authorization header
 func (a *AuthChecker) CheckAuth(request *http.Request) (bool, error) {
 
 	// if auth debug mode is enabled skip checking authentication
@@ -129,7 +129,7 @@ func (a *AuthChecker) CheckAuth(request *http.Request) (bool, error) {
 	return true, nil
 }
 
-// NewAuthChecker create new AuthChecker instance
+// NewAuthChecker creates a new AuthChecker instance
 func NewAuthChecker(irisClient *IrisClient, config *Config, logger *Logger, quit chan int, wg *sync.WaitGroup, metricsRegistry *gometrics.Registry) *AuthChecker {
 
 	authChecker := AuthChecker{
@@ -149,7 +149,7 @@ func NewAuthChecker(irisClient *IrisClient, config *Config, logger *Logger, quit
 	return &authChecker
 }
 
-// Run update application auth info every 60 seconds
+// Run updates the application auth info every 60 seconds
 func (a *AuthChecker) Run() {
 	// close wg to signal main process we have gracefully terminated
 	defer a.mainWg.Done()

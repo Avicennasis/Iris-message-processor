@@ -131,7 +131,7 @@ func (d *DbClient) writeStatus(msgID string, statusStr string, vendorMessageIden
 		return err
 	}
 	if len(storedRecord.MessageID) > 0 {
-		// a status already exists update it
+		// a status already exists, update it
 		err = d.db.UpdateMessageStatus(newStatusRecord)
 		if err != nil {
 			d.logger.Errorf("Failed to update message status with error: %w", err)
@@ -198,10 +198,10 @@ func (d *DbClient) getChangelogs(msgID string) ([]MessageChangelogRecord, error)
 
 // TODO implement the rest of the mysql functions alongside the apis to fetch messages and insert callbacks
 
-// NewDbClient create new DbClient instance
+// NewDbClient creates a new DbClient instance
 func NewDbClient(config *Config, logger *Logger, metricsRegistry *gometrics.Registry) *DbClient {
 
-	// interface allows the underlying db to be easiuly replaced with something else if needed
+	// interface allows the underlying db to be easily replaced with something else if needed
 	var db DBInterface
 	db = NewSQLDB(config, logger.Clone("mysql"), metricsRegistry)
 

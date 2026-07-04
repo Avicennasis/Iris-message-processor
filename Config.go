@@ -79,7 +79,7 @@ type Config struct {
 	TestHttpClient *http.Client `json:"-"`
 }
 
-// Parse parsees configs from json file
+// Parse parses configs from json file
 func ParseConfig(jsonConfig string, appConfig *Config) error {
 	file, err := os.Open(jsonConfig)
 	if err != nil {
